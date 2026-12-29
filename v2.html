@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penjana Jadual Pantas HOME</title>
+<style>
+    :root {
+        --primary: #0d9488;
+        --primary-dark: #0f766e;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #334155;
+        --border: #e2e8f0;
+        --input-bg: #f1f5f9;
+        --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+    }
+
+    .main-card {
+        background: var(--card);
+        width: 100%;
+        max-width: 550px;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border);
+    }
+
+    h1 { font-size: 1.5rem; text-align: center; margin: 0; color: #1e293b; }
+    p.subtitle { text-align: center; color: #64748b; font-size: 0.85rem; margin-bottom: 20px; }
+
+    label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #64748b;
+        margin-bottom: 4px;
+        display: block;
+        text-transform: uppercase;
+    }
+
+    .input-group { margin-bottom: 15px; }
+
+    .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .time-row {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 8px;
+        align-items: end;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--input-bg);
+        font-size: 0.9rem;
+        color: #0f172a;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: white;
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+    }
+
+    .btn-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 14px;
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    button.reset {
+        background-color: #fee2e2;
+        color: var(--danger);
+    }
+
+    button.secondary {
+        background-color: #f1f5f9;
+        color: #475569;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    .divider { height: 1px; background: var(--border); margin: 20px 0; }
+    
+    .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: none;
+        font-size: 0.85rem;
+        cursor: pointer;
+    }
+    .check input { width: auto; margin: 0; }
+
+    button.whatsapp {
+        background-color: #15803d;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    .section-title {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 10px;
+        display: block;
+    }
+</style>
+</head>
+<body>
+
+<div class="main-card">
+    <h1>📅 Penjana Jadual Pantas HOME</h1>
+    <p class="subtitle">Disediakan oleh MT Syazwan (Selayang Jaya)</p>
+
+    <div class="row input-group">
+        <div>
+            <label>Nama MT</label>
+            <input id="mtName" placeholder="Contoh: Syazwan" />
+        </div>
+
+        <div>
+            <label>Cawangan HOME</label>
+            <input id="homeBranch" placeholder="Contoh: Selayang Jaya" />
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Nama Klien</label>
+        <input id="name" placeholder="Contoh: Leia" />
+    </div>
+
+    <div class="row input-group">
+        <div>
+            <label>Bulan</label>
+            <select id="month"></select>
+        </div>
+        <div>
+            <label>Tahun</label>
+            <select id="year"></select>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">SESSI KELAS (Dwi-Mingguan)</div>
+    
+    <div class="input-group time-row">
+        <div>
+            <label>Hari 1</label>
+            <select id="day1"></select>
+        </div>
+        <div>
+            <label>Mula</label>
+            <select id="start1" class="time-picker"></select>
+        </div>
+        <div>
+            <label>Tamat</label>
+            <select id="end1" class="time-picker"></select>
+        </div>
+    </div>
+
+    <div class="input-group time-row">
+        <div>
+            <label>Hari 2</label>
+            <select id="day2"></select>
+        </div>
+        <div>
+            <label>Mula</label>
+            <select id="start2" class="time-picker"></select>
+        </div>
+        <div>
+            <label>Tamat</label>
+            <select id="end2" class="time-picker"></select>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label class="check"><input type="checkbox" id="limit8" /> Had 8 jam sebulan (buang jam ke-9 dan seterusnya)</label>
+    </div>
+
+    <div class="btn-container">
+        <button onclick="generate()">✨ Jana Jadual</button>
+        <button class="reset" onclick="resetForm()">🗑️ Semula</button>
+    </div>
+
+    <textarea id="output" rows="10" placeholder="Jadual akan keluar di sini..." style="margin-top:20px; font-family: monospace;"></textarea>
+    <button class="secondary" onclick="copyText()">📋 Salin Jadual</button>
+    <button class="whatsapp" onclick="shareWhatsApp()">💬 Kongsi ke WhatsApp</button>
+</div>
+
+<script>
+    const days=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+    const months=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+
+    function populateTimes() {
+        const pickers = document.querySelectorAll('.time-picker');
+        const times = [];
+        for (let h = 8; h <= 23; h++) {
+            for (let m = 0; m < 60; m += 30) {
+                let suffix = h >= 12 ? "pm" : "am";
+                let h12 = h % 12 || 12;
+                let displayTime = `${h12}:${m === 0 ? "00" : m}${suffix}`;
+                times.push(displayTime);
+            }
+        }
+        pickers.forEach(p => {
+            p.innerHTML = '';
+            let def = document.createElement('option'); def.text = "-"; def.value = ""; p.add(def);
+            times.forEach(t => {
+                let o = document.createElement('option'); o.value = t; o.text = t; p.add(o);
+            });
+        });
+    }
+
+    const monthSelect=document.getElementById('month');
+    const yearSelect=document.getElementById('year');
+    const day1Select=document.getElementById('day1');
+    const day2Select=document.getElementById('day2');
+
+    function init() {
+        monthSelect.innerHTML = '';
+        months.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.text=m;monthSelect.add(o);});
+        monthSelect.value = new Date().getMonth(); 
+        
+        yearSelect.innerHTML = '';
+        for(let y=2026;y<=2035;y++){let o=document.createElement('option');o.value=y;o.text=y;yearSelect.add(o);}
+        yearSelect.value = Math.max(2026, new Date().getFullYear());
+        
+        day1Select.innerHTML = '';
+        day2Select.innerHTML = '';
+        const addDays = (sel) => {
+            let def = document.createElement('option'); def.text="Tiada"; def.value="-1"; sel.add(def);
+            days.forEach((d,i)=>{let o=document.createElement('option');o.value=i;o.text=d;sel.add(o);});
+        };
+        addDays(day1Select);
+        addDays(day2Select);
+        populateTimes();
+    }
+
+    function resetForm() {
+        if(confirm("Padam semua maklumat?")) {
+            document.querySelectorAll('input').forEach(i => i.value = '');
+            document.getElementById('output').value = '';
+            document.getElementById('limit8').checked = false;
+            init();
+        }
+    }
+
+    // "8:00pm" -> "8:00 malam"
+    function masa(t){
+        const jam=(parseInt(t)%12) + (t.endsWith('pm') ? 12 : 0);
+        const waktu = jam<12 ? 'pagi' : jam<14 ? 'tengah hari' : jam<19 ? 'petang' : 'malam';
+        return `${t.slice(0,-2)} ${waktu}`;
+    }
+
+    function generate(){
+        const mt=document.getElementById('mtName').value.trim() || '<Nama MT>';
+        const branch=document.getElementById('homeBranch').value.trim() || '<NAMA CAWANGAN>';
+        const name=document.getElementById('name').value.trim() || '<Nama Klien>';
+        const m=parseInt(monthSelect.value);
+        const y=parseInt(yearSelect.value);
+        const d1=parseInt(day1Select.value);
+        const d2=parseInt(day2Select.value);
+        
+        const time1 = (document.getElementById('start1').value && document.getElementById('end1').value) 
+            ? `${masa(document.getElementById('start1').value)} – ${masa(document.getElementById('end1').value)}` : "";
+        const time2 = (document.getElementById('start2').value && document.getElementById('end2').value) 
+            ? `${masa(document.getElementById('start2').value)} – ${masa(document.getElementById('end2').value)}` : "";
+
+        if(d1 === -1 && d2 === -1) return alert("Pilih sekurang-kurangnya satu hari.");
+
+        const nama=name.toUpperCase();
+        let out=`Assalamualaikum ibu/bapa/penjaga yang dikasihi 🌷\n\nBerikut merupakan jadual Sesi Terapi Matematik bagi ${nama} untuk bulan ${months[m]} ${y} sebagai rujukan ibu/bapa.\n\n📚 JADUAL SESI TERAPI MATEMATIK ${nama}\n\n`;
+        let i=1;
+        const limit8=document.getElementById('limit8').checked;
+        let totalMin=0;
+        const dt=new Date(y,m,1);
+
+        while(dt.getMonth()===m){
+            const curDay = dt.getDay();
+            if(curDay===d1 || curDay===d2){
+                const dd=String(dt.getDate()).padStart(2,'0');
+                const mm=String(m+1).padStart(2,'0');
+                const tStr = (curDay===d1) ? time1 : time2;
+                if(limit8){
+                    totalMin += sessionMinutes((curDay===d1) ? '1' : '2');
+                    if(totalMin > 8*60) break;
+                }
+                out+=`${i}. ${dd}/${mm}/${y} (${days[curDay]})\n⏰ ${tStr || 'TIADA MASA DIPILIH'}\n\n`;
+                i++;
+            }
+            dt.setDate(dt.getDate()+1);
+        }
+
+        out+=`Sekiranya ibu/bapa mempunyai perancangan untuk bercuti atau anak tidak dapat menghadiri kelas pada tarikh yang telah ditetapkan, ibu/bapa boleh memaklumkan lebih awal kepada MT ${mt.toUpperCase()} bagi memudahkan urusan penyelarasan semula jadual kelas.\n\nTerima kasih atas kerjasama dan pertimbangan ibu/bapa.\n\n-HOME ${branch.toUpperCase()}-`;
+        document.getElementById('output').value=out;
+    }
+
+    // Tempoh satu sesi dalam minit; dikira 60 minit jika masa tidak dipilih
+    function sessionMinutes(n){
+        const s=document.getElementById('start'+n).selectedIndex;
+        const e=document.getElementById('end'+n).selectedIndex;
+        return (s>0 && e>s) ? (e-s)*30 : 60;
+    }
+
+    function shareWhatsApp(){
+        const text=document.getElementById('output').value;
+        if(!text) return alert('Jana jadual dahulu.');
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    function copyText(){
+        const t=document.getElementById('output');
+        if(!t.value) return;
+        t.select();
+        document.execCommand('copy');
+        alert('Jadual telah disalin!');
+    }
+
+    init();
+</script>
+
+</body>
+</html>
